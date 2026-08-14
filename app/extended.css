@@ -1,0 +1,927 @@
+.galaxyControls {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  background: #09131d;
+}
+.galaxyControls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #668296;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.galaxyControls button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #284758;
+  background: #0d1b26;
+  color: #7bc8df;
+  cursor: pointer;
+}
+.galaxyControls b,
+.galaxyControls input {
+  width: 42px;
+  text-align: center;
+  color: #d9e7f1;
+  font: 600 12px "Chakra Petch";
+}
+.galaxyControls input {
+  height: 28px;
+  border: 1px solid #284758;
+  background: #07111a;
+  outline: 0;
+}
+.galaxy .discovered {
+  background: #0b1720;
+}
+.galaxy .discovered i {
+  color: #ab8c55;
+}
+.galaxyFoot {
+  color: #4d6879;
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-align: right;
+}
+.settingsBox {
+  max-width: 650px;
+  border: 1px solid var(--line);
+  background: #09131d;
+  padding: 25px;
+}
+.settingsBox label {
+  display: block;
+  margin-bottom: 22px;
+}
+.settingsBox label span,
+.settingsBox label small {
+  display: block;
+}
+.settingsBox label span {
+  font: 600 12px "Chakra Petch";
+  color: #bfd3df;
+}
+.settingsBox label small {
+  color: #587082;
+  font-size: 8px;
+  margin: 5px 0 9px;
+}
+.settingsBox input {
+  width: 100%;
+  height: 43px;
+  border: 1px solid #29495c;
+  background: #07111a;
+  color: #dcecf4;
+  padding: 0 13px;
+  outline: 0;
+  font: 500 13px "Chakra Petch";
+}
+.settingsBox input:focus {
+  border-color: #4baac6;
+  box-shadow: 0 0 0 2px #4baac61a;
+}
+.settingsBox > button {
+  border: 1px solid #2a7691;
+  background: #0b1d29;
+  color: #77d8f0;
+  padding: 12px 17px;
+  font-size: 10px;
+  cursor: pointer;
+}
+.settingsBox em {
+  font-style: normal;
+  color: #66d39d;
+  font-size: 9px;
+  margin-left: 14px;
+}
+@media (max-width: 700px) {
+  .galaxyControls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .settingsBox em {
+    display: block;
+    margin: 12px 0 0;
+  }
+  .galaxy > div {
+    grid-template-columns: 32px 30px 1fr 100px;
+    padding: 0 8px;
+  }
+}
+.planetBar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 54px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  padding: 7px 0;
+}
+.planetBar > span {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #587285;
+  margin-right: 4px;
+}
+.planetBar button {
+  display: grid;
+  grid-template-columns: 15px auto;
+  column-gap: 7px;
+  min-width: 150px;
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  background: #09131d;
+  color: #748b9b;
+  cursor: pointer;
+}
+.planetBar button i {
+  grid-row: 1/3;
+  font-style: normal;
+  color: #446477;
+  align-self: center;
+}
+.planetBar button b {
+  font: 500 10px "Chakra Petch";
+}
+.planetBar button small {
+  font-size: 7px;
+  color: #4d6576;
+}
+.planetBar button.active {
+  border-color: #2c7189;
+  background: #0d202c;
+  color: #bce7f3;
+}
+.planetBar button.active i {
+  color: var(--cyan);
+  text-shadow: 0 0 8px var(--cyan);
+}
+.planetBar button:disabled {
+  cursor: not-allowed;
+}
+.planetBar .addWorld {
+  display: block;
+  min-width: 105px;
+  text-align: center;
+  color: #63bad2;
+  border-style: dashed;
+}
+.colonizeState {
+  margin-left: auto;
+  font-size: 8px;
+  color: #698294;
+}
+.colonizeState b {
+  color: #82d3e8;
+  font-size: 11px;
+}
+.galaxyRich > div {
+  grid-template-columns: 42px 42px minmax(130px, 1fr) minmax(190px, 1fr) 82px;
+}
+.galaxyRich > div > button {
+  border: 1px solid #2a6d84;
+  background: #0b1d29;
+  color: #73cbe3;
+  font-size: 8px;
+  padding: 7px;
+  cursor: pointer;
+}
+.galaxyRich > div > button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+.galaxyRich .active {
+  background: #111d22;
+}
+.galaxyRich .active i {
+  color: #65d59d;
+}
+.galaxyRich .inactive {
+  opacity: 0.55;
+}
+.galaxyRich small em {
+  font-style: normal;
+  color: #bc8c58;
+}
+.aiPanel {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  background: #09131d;
+  padding: 18px;
+}
+.aiPanel > span {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #678497;
+}
+.aiPanel article {
+  display: grid;
+  grid-template-columns: 25px 1fr auto;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.aiPanel article:last-child {
+  border: 0;
+}
+.aiPanel article i {
+  font-style: normal;
+  color: #61c797;
+}
+.aiPanel article.inactive {
+  opacity: 0.45;
+}
+.aiPanel article.inactive i {
+  color: #7b8790;
+}
+.aiPanel article b,
+.aiPanel article small {
+  display: block;
+}
+.aiPanel article b {
+  font: 500 11px "Chakra Petch";
+}
+.aiPanel article small {
+  font-size: 8px;
+  color: #5a7283;
+  margin-top: 3px;
+}
+.aiPanel article strong {
+  font: 500 11px "Chakra Petch";
+  color: #8098a8;
+}
+@media (max-width: 700px) {
+  .planetBar {
+    margin: 0 -14px;
+    padding: 7px 14px;
+  }
+  .galaxyRich > div {
+    grid-template-columns: 25px 25px 1fr 70px;
+  }
+  .galaxyRich > div small {
+    display: none;
+  }
+  .colonizeState {
+    margin-left: 0;
+  }
+  .aiPanel article {
+    grid-template-columns: 20px 1fr;
+  }
+  .aiPanel article strong {
+    display: none;
+  }
+}
+.missionGalaxy > div {
+  grid-template-columns: 42px 42px minmax(130px, 1fr) minmax(175px, 1fr) 150px;
+}
+.rowActions {
+  display: flex;
+  gap: 5px;
+}
+.rowActions button {
+  border: 1px solid #285d71;
+  background: #0b1d29;
+  color: #70c6de;
+  padding: 7px 8px;
+  font-size: 8px;
+  cursor: pointer;
+}
+.rowActions button:last-child {
+  border-color: #75454b;
+  color: #e08a91;
+}
+.rowActions button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+.missionComposer {
+  margin-top: 14px;
+  border: 1px solid #73464c;
+  background: linear-gradient(135deg, #181116, #0b131d);
+  padding: 20px;
+}
+.missionHead {
+  display: flex;
+  justify-content: space-between;
+  color: #d77d86;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.missionHead button {
+  background: transparent;
+  border: 0;
+  color: #a9797d;
+  font-size: 20px;
+  cursor: pointer;
+}
+.missionComposer h3 {
+  font: 600 18px "Chakra Petch";
+  margin: 5px 0;
+}
+.missionComposer > p {
+  color: #687f90;
+  font-size: 9px;
+}
+.missionComposer > div:not(.missionHead) {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 17px 0;
+}
+.missionComposer label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  padding: 8px;
+  background: #09131d;
+  font-size: 9px;
+}
+.missionComposer label span,
+.missionComposer label small {
+  display: block;
+}
+.missionComposer label small {
+  color: #526a7b;
+  font-size: 7px;
+  margin-top: 3px;
+}
+.missionComposer input {
+  width: 55px;
+  height: 30px;
+  border: 1px solid #29495c;
+  background: #061019;
+  color: #dcecf4;
+  text-align: center;
+}
+.launchAttack {
+  border: 1px solid #884d54;
+  background: #281319;
+  color: #f0a2aa;
+  padding: 11px 18px;
+  font-size: 9px;
+  cursor: pointer;
+}
+.launchAttack:disabled {
+  opacity: 0.3;
+}
+.missionList {
+  border: 1px solid #25475a;
+  background: #09131d;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.missionList > span {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #66869a;
+}
+.missionList article {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.missionList article:last-child {
+  border: 0;
+}
+.missionList article > i {
+  font-style: normal;
+  color: #dc848c;
+}
+.missionList article b,
+.missionList article small {
+  display: block;
+}
+.missionList article b {
+  font: 500 10px "Chakra Petch";
+}
+.missionList article small {
+  font-size: 8px;
+  color: #5e7586;
+  margin-top: 4px;
+}
+.missionList time {
+  font: 600 12px "Chakra Petch";
+  color: #e0a250;
+}
+@media (max-width: 700px) {
+  .missionGalaxy > div {
+    grid-template-columns: 25px 25px 1fr 120px;
+  }
+  .missionComposer > div:not(.missionHead) {
+    grid-template-columns: 1fr;
+  }
+  .rowActions button {
+    padding: 6px 5px;
+    font-size: 7px;
+  }
+}
+.card.locked {
+  filter: saturate(0.55);
+}
+.requirements {
+  min-height: 24px;
+  font-size: 7px;
+  line-height: 1.45;
+  margin: 8px 0;
+  padding: 5px 7px;
+  border-left: 2px solid;
+}
+.requirements.ready {
+  color: #62b98f;
+  border-color: #3d8062;
+  background: #0b1b17;
+}
+.requirements.missing {
+  color: #c98181;
+  border-color: #84464b;
+  background: #1a1115;
+}
+.treeLegend {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 18px;
+  font-size: 9px;
+}
+.treeLegend .ok {
+  color: #64c696;
+}
+.treeLegend .blocked {
+  color: #bc7077;
+}
+.techGroup {
+  margin-bottom: 25px;
+}
+.techGroup h2 {
+  font: 600 15px "Chakra Petch";
+  color: #afc5d2;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.techGroup > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 1fr));
+  gap: 8px;
+}
+.techGroup article {
+  display: grid;
+  grid-template-columns: 38px minmax(130px, 0.8fr) 1.2fr;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: #09131d;
+  padding: 11px;
+}
+.techGroup article > i {
+  font-style: normal;
+  color: #58c6e5;
+  font-size: 20px;
+}
+.techGroup article b,
+.techGroup article small {
+  display: block;
+}
+.techGroup article b {
+  font: 500 10px "Chakra Petch";
+}
+.techGroup article small {
+  font-size: 7px;
+  color: #597181;
+  margin-top: 3px;
+}
+.techGroup article.blocked {
+  opacity: 0.62;
+}
+.techGroup article.blocked > i {
+  color: #9d656b;
+}
+.techGroup ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.techGroup li {
+  font-size: 7px;
+  color: #b87479;
+  line-height: 1.6;
+}
+.techGroup li.ok {
+  color: #5fb58b;
+}
+.techGroup li em {
+  font-style: normal;
+  color: #597181;
+}
+.expeditionQuota {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid #2b566b;
+  background: #0a1822;
+  padding: 15px 18px;
+  margin-bottom: 14px;
+}
+.expeditionQuota > span {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #67889b;
+}
+.expeditionQuota > b {
+  font: 600 17px "Chakra Petch";
+  color: #6dd4ef;
+}
+.expeditionQuota > small {
+  font-size: 8px;
+  color: #567080;
+}
+.expeditionQuota > button {
+  border: 1px solid #2b7089;
+  background: #0b1e2a;
+  color: #72cce4;
+  padding: 9px 12px;
+  font-size: 8px;
+  cursor: pointer;
+}
+.expeditionQuota > button:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+@media (max-width: 800px) {
+  .techGroup > div {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .techGroup article {
+    grid-template-columns: 30px 1fr;
+  }
+  .techGroup ul {
+    grid-column: 2;
+    margin-top: 7px;
+  }
+  .expeditionQuota {
+    grid-template-columns: 1fr auto;
+  }
+  .expeditionQuota > small {
+    display: none;
+  }
+  .expeditionQuota > button {
+    grid-column: 1/3;
+  }
+}
+.queue.multi {
+  display: flex;
+  gap: 12px;
+}
+.queue.multi > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+  color: #728b9c;
+}
+.queue.multi > span > b {
+  padding: 0;
+  color: #4faac4;
+  font-size: 7px;
+}
+.queue.multi time {
+  margin-left: 2px;
+}
+@media (max-width: 850px) {
+  .queue.multi > span {
+    display: none;
+  }
+  .queue.multi > span:first-child {
+    display: flex;
+  }
+}
+.energyRes {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: #ddc568;
+  padding-left: 20;
+  cursor: pointer;
+}
+.energyRes i {
+  font-style: normal;
+  font-size: 22px;
+}
+.energyRes b,
+.energyRes small {
+  display: block;
+}
+.energyRes b {
+  font: 600 13px "Chakra Petch";
+}
+.energyRes small {
+  font-size: 7px;
+  color: #827b51;
+  margin-top: 3px;
+}
+.energyRes.negative,
+.energyRes.negative small {
+  color: #df747d;
+}
+.energySummary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid #28596d;
+  background: #0a1822;
+  margin-bottom: 14px;
+}
+.energySummary > div {
+  padding: 18px;
+  border-right: 1px solid var(--line);
+}
+.energySummary > div:last-child {
+  border: 0;
+}
+.energySummary small,
+.energySummary b {
+  display: block;
+}
+.energySummary small {
+  font-size: 7px;
+  letter-spacing: 1.2px;
+  color: #658194;
+}
+.energySummary b {
+  font: 600 18px "Chakra Petch";
+  margin-top: 6px;
+  color: #69c7df;
+}
+.energySummary.deficit > div:nth-child(3) b,
+.energySummary.deficit > div:nth-child(4) b {
+  color: #df747d;
+}
+.energyTable {
+  border: 1px solid var(--line);
+  background: #09131d;
+}
+.energyTableHead,
+.energyRow {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.5fr) repeat(4, minmax(70px, 0.7fr)) 90px;
+  align-items: center;
+}
+.energyTableHead {
+  height: 36px;
+  background: #0c1a25;
+  color: #5d798b;
+  font-size: 7px;
+  letter-spacing: 1px;
+  padding: 0 14px;
+}
+.energyRow {
+  min-height: 58px;
+  border-top: 1px solid var(--line);
+  padding: 0 14px;
+  font-size: 9px;
+}
+.energyRow > div b,
+.energyRow > div small {
+  display: block;
+}
+.energyRow > div b {
+  font: 500 10px "Chakra Petch";
+}
+.energyRow > div small {
+  font-size: 7px;
+  color: #536c7d;
+  margin-top: 3px;
+}
+.energyRow > span {
+  color: #5bb98d;
+}
+.energyRow .negative {
+  color: #d66f78;
+}
+.energyRow .positive {
+  color: #dec261;
+}
+.energyRow select {
+  height: 30px;
+  border: 1px solid #2b4b5d;
+  background: #07111a;
+  color: #cfe1ea;
+  font-size: 9px;
+  padding: 0 6px;
+}
+.energyNote {
+  font-size: 8px;
+  color: #536c7d;
+  line-height: 1.6;
+  text-align: right;
+}
+@media (max-width: 1100px) {
+  .energyRes {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .energySummary {
+    grid-template-columns: 1fr 1fr;
+  }
+  .energySummary > div:nth-child(2) {
+    border-right: 0;
+  }
+  .energySummary > div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .energyTable {
+    overflow-x: auto;
+  }
+  .energyTableHead,
+  .energyRow {
+    min-width: 720px;
+  }
+}
+.card.hasAsset {
+  isolation: isolate;
+}
+.cardAsset {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: auto 100%;
+  image-rendering: auto;
+}
+.card.hasAsset .cardBody {
+  padding-left: 84px;
+  padding-right: 18px;
+}
+.card.hasAsset:before {
+  display: none;
+}
+.card.hasAsset:hover .cardAsset {
+  filter: brightness(1.13);
+  transform: scale(1.015);
+  transition:
+    filter 0.2s,
+    transform 0.2s;
+}
+.card.hasAsset.locked .cardAsset {
+  filter: grayscale(0.35) brightness(0.65);
+}
+.card.hasAsset .cardAsset {
+  z-index: 0;
+}
+.driveSpeeds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.driveSpeeds > div {
+  border: 1px solid var(--line);
+  background: #09131d;
+  padding: 13px 15px;
+}
+.driveSpeeds span,
+.driveSpeeds b,
+.driveSpeeds small {
+  display: block;
+}
+.driveSpeeds span {
+  font-size: 7px;
+  letter-spacing: 1.5px;
+  color: #5e7d90;
+}
+.driveSpeeds b {
+  font: 600 14px "Chakra Petch";
+  color: #79cce2;
+  margin: 5px 0;
+}
+.driveSpeeds small {
+  font-size: 8px;
+  color: #66b88e;
+}
+.missionList.live article {
+  grid-template-columns: 30px 1fr 100px;
+  min-height: 70px;
+}
+.missionRoute > div {
+  position: relative;
+  height: 3px;
+  background: #112633;
+  margin-top: 10px;
+}
+.missionRoute > div span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #286c87, #5bd4f1);
+  transition: width 1s linear;
+}
+.missionRoute > div em {
+  position: absolute;
+  top: -7px;
+  transform: translateX(-50%);
+  font-style: normal;
+  color: #72d9f1;
+  font-size: 11px;
+  text-shadow: 0 0 8px #51c8e8;
+  transition: left 1s linear;
+}
+.missionList.live time {
+  text-align: right;
+  color: #efb459;
+}
+.queue.multi time {
+  min-width: 72px;
+  text-align: right;
+}
+@media (max-width: 700px) {
+  .driveSpeeds {
+    grid-template-columns: 1fr;
+  }
+  .missionList.live article {
+    grid-template-columns: 25px 1fr 70px;
+  }
+  .missionList.live time {
+    font-size: 9px;
+  }
+}
+.card .demolishButton {
+  margin-top: 6px;
+  border-color: #633d43;
+  color: #d98a91;
+  background: #1b1015;
+}
+.rankingTabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.rankingTabs button {
+  border: 1px solid #294f62;
+  background: #091720;
+  color: #6f91a3;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+.rankingTabs button.active {
+  border-color: #4bb9d6;
+  color: #a8ebfa;
+  background: #0d2733;
+}
+.rankingTable {
+  border: 1px solid var(--line);
+  background: #08131c;
+  max-height: 650px;
+  overflow: auto;
+}
+.rankingTable > div {
+  display: grid;
+  grid-template-columns: 55px minmax(180px, 1fr) minmax(190px, 1fr) 140px;
+  align-items: center;
+  min-height: 45px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+}
+.rankingTable > div:first-child {
+  position: sticky;
+  top: 0;
+  background: #0d1d29;
+  z-index: 1;
+  color: #648499;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.rankingTable strong {
+  color: #5f8295;
+}
+.rankingTable span {
+  font-family: "Chakra Petch";
+  color: #b8ced9;
+}
+.rankingTable small {
+  color: #577184;
+}
+.rankingTable b:last-child {
+  text-align: right;
+  color: #76cce3;
+}
+.rankingTable .playerRank {
+  background: #102a37;
+  border-color: #2c728a;
+}
+.rankingTable .playerRank span {
+  color: #8ee9ff;
+}

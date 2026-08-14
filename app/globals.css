@@ -1,0 +1,991 @@
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #060b12;
+  --panel: #0b131e;
+  --line: #1a2a39;
+  --cyan: #5ad5f4;
+  --muted: #73879a;
+  --text: #d9e7f1;
+  --orange: #f5a623;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 70% 0, #102334 0, transparent 36%), var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  min-height: 100vh;
+}
+button {
+  font: inherit;
+}
+.app {
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  grid-template-rows: 76px 1fr;
+  min-height: 100vh;
+}
+header {
+  grid-column: 1/3;
+  border-bottom: 1px solid var(--line);
+  background: #07101aee;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.brand {
+  width: 232px;
+  height: 76px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: #eaf8ff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 26px;
+  text-align: left;
+  cursor: pointer;
+  font-family: "Chakra Petch";
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+.brand .mark {
+  border: 1px solid #4286a1;
+  transform: rotate(45deg);
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--cyan);
+  font-size: 20px;
+}
+.brand .mark::first-letter {
+  transform: rotate(-45deg);
+}
+.brand small {
+  display: block;
+  color: #5f7c8d;
+  font-size: 8px;
+  letter-spacing: 5px;
+}
+.resources {
+  display: flex;
+  gap: 46px;
+  padding-left: 35px;
+  flex: 1;
+}
+.res {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.res i {
+  font-style: normal;
+  font-size: 22px;
+}
+.res b {
+  display: block;
+  font-family: "Chakra Petch";
+  font-size: 16px;
+}
+.res small {
+  display: block;
+  color: #55ad83;
+  font-size: 10px;
+  margin-top: 3px;
+}
+.r0 {
+  color: #9eb7c4;
+}
+.r1 {
+  color: #6edff2;
+}
+.r2 {
+  color: #6bd79e;
+}
+.coords {
+  border-left: 1px solid var(--line);
+  padding: 8px 28px;
+  text-align: right;
+}
+.coords span {
+  display: block;
+  font-family: "Chakra Petch";
+  font-weight: 600;
+}
+.coords small {
+  color: #60798c;
+}
+aside {
+  grid-row: 2;
+  background: #08111a;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 76px;
+  bottom: 0;
+  width: 232px;
+  overflow: hidden;
+}
+.commander {
+  display: flex;
+  gap: 10px;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.avatar {
+  border: 1px solid #316376;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--cyan);
+  font-family: "Chakra Petch";
+  font-weight: 700;
+  background: #0d202c;
+}
+.commander small,
+.commander strong,
+.commander em {
+  display: block;
+}
+.commander small {
+  font-size: 8px;
+  color: #5f7789;
+  letter-spacing: 1.5px;
+}
+.commander strong {
+  font-size: 12px;
+  margin: 3px 0;
+}
+.commander em {
+  font-style: normal;
+  color: #d38f35;
+  font-size: 9px;
+}
+nav {
+  padding: 3px 0;
+  flex-shrink: 0;
+}
+nav button {
+  width: 100%;
+  height: 30px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: #718699;
+  text-align: left;
+  padding: 0 18px;
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 0.35px;
+}
+nav button i {
+  font-style: normal;
+  display: inline-block;
+  width: 27px;
+  font-size: 14px;
+  color: #536c7e;
+}
+nav button:hover,
+nav button.active {
+  background: #0d1b27;
+  color: #ccebf7;
+  border-left-color: var(--cyan);
+}
+nav button.active i {
+  color: var(--cyan);
+}
+nav button b {
+  float: right;
+  background: #18374a;
+  color: var(--cyan);
+  border-radius: 8px;
+  padding: 1px 6px;
+  font-size: 9px;
+}
+.universe {
+  margin: auto 14px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: #0a1620;
+  flex-shrink: 0;
+}
+.universe span,
+.universe strong,
+.universe small {
+  display: block;
+}
+.universe span {
+  color: #587285;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.universe strong {
+  font: 600 12px "Chakra Petch";
+  margin: 6px 0;
+}
+.universe small {
+  font-size: 8px;
+  color: #536b7c;
+}
+@media (max-height: 680px) and (min-width: 701px) {
+  .universe {
+    display: none;
+  }
+}
+@media (max-height: 520px) and (min-width: 701px) {
+  .commander {
+    display: none;
+  }
+}
+main {
+  grid-column: 2;
+  padding: 0 34px 50px;
+  min-width: 0;
+}
+.topline {
+  height: 49px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  color: #4f687a;
+}
+.topline b {
+  padding: 0 8px;
+  color: #334c5c;
+}
+.topline strong {
+  color: #7f9daf;
+}
+.queue {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.queue span {
+  color: #7292a4;
+}
+.queue b {
+  color: #c3dae6;
+}
+.queue time {
+  color: var(--orange);
+  font: 600 12px "Chakra Petch";
+}
+.idle {
+  color: #426073;
+}
+.title {
+  padding: 30px 0 22px;
+}
+.title span {
+  color: var(--cyan);
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+.title h1 {
+  font: 600 28px "Chakra Petch";
+  margin: 5px 0 3px;
+  letter-spacing: 0.5px;
+}
+.title p {
+  margin: 0;
+  color: #667e90;
+  font-size: 11px;
+}
+.hero {
+  height: 270px;
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 48% 52%;
+  overflow: hidden;
+  background: linear-gradient(120deg, #09131e, #0b1c28);
+  position: relative;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#6ca9c8 0.5px, transparent 0.8px);
+  background-size: 37px 41px;
+  opacity: 0.18;
+}
+.planet {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.glow {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  background: #2cc0f21a;
+  box-shadow: 0 0 70px #2487ad55;
+}
+.sphere {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 28%,
+    #8ab1bd 0,
+    #345867 16%,
+    #16313e 37%,
+    #08141d 70%
+  );
+  box-shadow:
+    inset -25px -15px 45px #02070b,
+    0 0 22px #4ac9e744;
+  position: relative;
+  overflow: hidden;
+}
+.sphere:after,
+.sphere:before {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 16px solid #8bb2b91c;
+  width: 200px;
+  height: 75px;
+  transform: rotate(-22deg);
+  left: -25px;
+  top: 65px;
+}
+.sphere:after {
+  top: 112px;
+  left: 25px;
+  border-width: 9px;
+}
+.planetData {
+  z-index: 1;
+  padding: 50px 45px;
+  border-left: 1px solid var(--line);
+}
+.planetData > span,
+.panel > span {
+  color: #587488;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.planetData h2 {
+  font: 500 21px "Chakra Petch";
+  margin: 8px 0 27px;
+}
+.stats {
+  display: flex;
+  gap: 55px;
+}
+.stats small,
+.stats b {
+  display: block;
+}
+.stats small {
+  font-size: 8px;
+  color: #526b7d;
+  letter-spacing: 1px;
+}
+.stats b {
+  font: 500 14px "Chakra Petch";
+  margin-top: 5px;
+}
+.planetData button,
+.fleetBox button {
+  margin-top: 29px;
+  background: transparent;
+  border: 1px solid #2a7691;
+  color: #77d8f0;
+  padding: 11px 17px;
+  font-size: 10px;
+  cursor: pointer;
+}
+.planetData button b {
+  margin-left: 30px;
+}
+.overviewGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+.panel {
+  border: 1px solid var(--line);
+  background: #09131d;
+  padding: 20px 22px;
+}
+.prod {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  margin-top: 17px;
+}
+.prod i {
+  font-style: normal;
+}
+.prod b {
+  font-size: 11px;
+}
+.prod strong {
+  font: 500 12px "Chakra Petch";
+}
+.prod > div {
+  grid-column: 2/4;
+  background: #101f2b;
+  height: 3px;
+  margin-top: 7px;
+}
+.prod > div span {
+  display: block;
+  height: 100%;
+  background: #4baac6;
+}
+.objectives p {
+  display: flex;
+  gap: 12px;
+  margin: 14px 0;
+}
+.objectives p i {
+  width: 25px;
+  height: 25px;
+  border: 1px solid #285169;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  color: #6bc8e4;
+  font-size: 10px;
+}
+.objectives p span,
+.objectives p b,
+.objectives p small {
+  display: block;
+}
+.objectives p b {
+  font-size: 10px;
+}
+.objectives p small {
+  font-size: 8px;
+  color: #587082;
+  margin-top: 3px;
+}
+.objectives p.done {
+  opacity: 0.45;
+}
+.objectives p.done i {
+  border-color: #3c765d;
+  color: #61c391;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(240px, 1fr));
+  gap: 13px;
+}
+.card {
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, #0b1722, #08111a);
+  min-height: 235px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+.card:before {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border: 1px solid #173143;
+  border-radius: 50%;
+  top: -45px;
+  left: -45px;
+}
+.cardIcon {
+  width: 83px;
+  padding-top: 28px;
+  text-align: center;
+  color: #5dc8e6;
+  font: 32px "Chakra Petch";
+  z-index: 1;
+}
+.cardBody {
+  flex: 1;
+  padding: 23px 18px 18px 0;
+  z-index: 1;
+}
+.level {
+  font-size: 8px;
+  color: #638396;
+  letter-spacing: 1.5px;
+}
+.card h3 {
+  font: 600 14px "Chakra Petch";
+  margin: 5px 0 8px;
+}
+.card p {
+  font-size: 9px;
+  color: #60788a;
+  line-height: 1.5;
+  min-height: 28px;
+}
+.cost {
+  display: flex;
+  gap: 10px;
+  font: 500 8px "Chakra Petch";
+  margin: 16px 0;
+}
+.cost .m {
+  color: #a6bac5;
+}
+.cost .c {
+  color: #64d4ec;
+}
+.cost .d {
+  color: #66d39d;
+}
+.card button {
+  width: 100%;
+  border: 1px solid #245d72;
+  background: #0b1d29;
+  color: #78cce2;
+  padding: 9px 10px;
+  text-align: left;
+  font-size: 9px;
+  cursor: pointer;
+}
+.card button span {
+  float: right;
+}
+.card button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.hint {
+  border: 1px solid #423923;
+  background: #17150d;
+  color: #bd9853;
+  margin-top: 15px;
+  padding: 12px;
+  font-size: 10px;
+}
+.amount {
+  position: absolute;
+  right: 34px;
+  top: 118px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #7891a2;
+  font-size: 9px;
+}
+.amount button {
+  background: #0d1b26;
+  border: 1px solid var(--line);
+  color: #87a4b5;
+  width: 27px;
+  height: 27px;
+}
+.amount b,
+.amount input {
+  color: #d7e6ef;
+  width: 92px;
+  text-align: center;
+}
+.amount input {
+  height: 27px;
+  border: 1px solid var(--line);
+  background: #07131c;
+  font: 600 12px "Chakra Petch";
+}
+.amount button {
+  width: auto;
+  min-width: 27px;
+  padding: 0 7px;
+}
+.fleetBox,
+.messages {
+  border: 1px solid var(--line);
+  background: #09131d;
+  padding: 22px;
+  max-width: 760px;
+}
+.fleetBox > span {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #668296;
+}
+.fleetBox > div {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  height: 58px;
+}
+.fleetBox i {
+  font-style: normal;
+  color: var(--cyan);
+  font-size: 19px;
+}
+.fleetBox b {
+  font: 500 12px "Chakra Petch";
+}
+.fleetBox strong {
+  font: 500 18px "Chakra Petch";
+}
+.fleetBox button:disabled {
+  opacity: 0.3;
+}
+.fleetBox small {
+  display: block;
+  margin-top: 10px;
+  color: #587082;
+  font-size: 9px;
+}
+.expeditionSelector {
+  max-width: 760px;
+  margin: 12px 0 20px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: #09131d;
+}
+.expeditionSelector > small {
+  color: #607b8c;
+  font-size: 9px;
+}
+.galaxy {
+  border: 1px solid var(--line);
+}
+.galaxy > div {
+  display: grid;
+  grid-template-columns: 50px 45px 1fr 160px;
+  align-items: center;
+  height: 55px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 18px;
+  color: #657d8e;
+  font-size: 10px;
+}
+.galaxy > div:last-child {
+  border: 0;
+}
+.galaxy i {
+  font-style: normal;
+  font-size: 24px;
+}
+.galaxy b {
+  color: #a8bbc7;
+}
+.galaxy .home {
+  background: #0d2230;
+}
+.galaxy .home i {
+  color: var(--cyan);
+  text-shadow: 0 0 12px var(--cyan);
+}
+.messages > button {
+  float: right;
+  background: transparent;
+  border: 0;
+  color: #66889b;
+  font-size: 9px;
+  cursor: pointer;
+}
+.messages article {
+  display: flex;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.messages article i {
+  color: var(--cyan);
+  font-style: normal;
+}
+.messages b {
+  font-size: 10px;
+}
+.messages p {
+  font-size: 11px;
+  color: #9aafbc;
+}
+.messages small {
+  font-size: 8px;
+  color: #4d6576;
+}
+.empty {
+  padding: 40px;
+  text-align: center;
+  color: #536c7d;
+}
+.reset {
+  margin-top: 35px;
+  background: transparent;
+  border: 0;
+  color: #3c5566;
+  font-size: 8px;
+  cursor: pointer;
+}
+.reset:hover {
+  color: #b26161;
+}
+.dangerZone {
+  display: grid;
+  gap: 9px;
+  max-width: 760px;
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid #71363c;
+  background: #1b0d12;
+}
+.dangerZone span {
+  color: #d07078;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.dangerZone small {
+  color: #967077;
+  font-size: 9px;
+}
+.dangerZone button {
+  justify-self: start;
+  padding: 9px 13px;
+  border: 1px solid #8a424a;
+  background: #321218;
+  color: #ef9da5;
+  cursor: pointer;
+}
+.dangerZone button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.missionComposer {
+  position: fixed;
+  z-index: 20;
+  top: 92px;
+  right: 24px;
+  width: min(430px, calc(100vw - 48px));
+  max-height: calc(100vh - 116px);
+  overflow-y: auto;
+  padding: 18px;
+  border: 1px solid #2c6f88;
+  background: #08131dee;
+  box-shadow: 0 18px 70px #000b;
+  backdrop-filter: blur(12px);
+}
+.missionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--cyan);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+.missionHead button,
+.missionTools button,
+.shipAmount button {
+  border: 1px solid var(--line);
+  background: #0d202c;
+  color: #8fc9da;
+  cursor: pointer;
+}
+.missionHead button {
+  width: 28px;
+  height: 28px;
+}
+.missionComposer h3 {
+  margin: 14px 0 5px;
+  font: 600 18px "Chakra Petch";
+}
+.missionComposer > p {
+  margin: 0 0 14px;
+  color: #7891a2;
+  font-size: 10px;
+}
+.missionTools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.missionTools button {
+  padding: 6px 8px;
+  font-size: 9px;
+}
+.missionTools strong {
+  margin-left: auto;
+  color: #adc6d3;
+  font-size: 9px;
+}
+.missionShips {
+  border-top: 1px solid var(--line);
+}
+.missionShips > label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 49px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+}
+.missionShips small {
+  display: block;
+  margin-top: 3px;
+  color: #5f788a;
+  font-size: 8px;
+}
+.shipAmount {
+  display: flex;
+}
+.shipAmount input {
+  width: 82px;
+  border: 1px solid #27485a;
+  background: #06101a;
+  color: #d9e7f1;
+  padding: 7px;
+  text-align: right;
+}
+.shipAmount button {
+  padding: 0 7px;
+  font-size: 8px;
+}
+.launchAttack {
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px;
+  border: 1px solid #2a7691;
+  background: #0b2635;
+  color: #8ce5fa;
+  cursor: pointer;
+}
+.launchAttack:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+@media (max-width: 950px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .resources {
+    gap: 18px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .planet {
+    display: none;
+  }
+  .planetData {
+    border: 0;
+  }
+  .overviewGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .app {
+    display: block;
+  }
+  .brand {
+    width: auto;
+    border: 0;
+    padding: 0 14px;
+  }
+  .brand > span:last-child,
+  .coords {
+    display: none;
+  }
+  header {
+    height: 64px;
+  }
+  .resources {
+    padding: 0 8px;
+    justify-content: space-around;
+  }
+  .res small {
+    display: none;
+  }
+  .res b {
+    font-size: 12px;
+  }
+  aside {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 58px;
+    z-index: 10;
+    border-top: 1px solid var(--line);
+    overflow-y: hidden;
+  }
+  .commander,
+  .universe {
+    display: none;
+  }
+  nav {
+    padding: 0;
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+  }
+  nav button {
+    height: 100%;
+    min-width: 68px;
+    padding: 0;
+    text-align: center;
+    border-left: 0;
+    border-top: 2px solid transparent;
+    font-size: 0;
+  }
+  nav button i {
+    width: auto;
+    font-size: 17px;
+  }
+  nav button.active {
+    border-left: 0;
+    border-top-color: var(--cyan);
+  }
+  main {
+    padding: 0 14px 80px;
+  }
+  .topline {
+    margin-top: 64px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    height: 255px;
+  }
+  .planetData {
+    padding: 38px 25px;
+  }
+  .stats {
+    gap: 22px;
+  }
+  .overviewGrid {
+    grid-template-columns: 1fr;
+  }
+  .amount {
+    position: static;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+  }
+  .title h1 {
+    font-size: 23px;
+  }
+  .queue span {
+    display: none;
+  }
+}
